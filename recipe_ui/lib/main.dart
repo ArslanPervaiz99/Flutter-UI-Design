@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:recipe_ui/views/recipe_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,6 +11,9 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp();
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: RecipeScreen(),
+    );
   }
 }
