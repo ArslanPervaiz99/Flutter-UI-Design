@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:recipe_ui/constant_color.dart';
+import 'package:recipe_ui/views/home_screen.dart';
 
 class RecipeScreen extends StatefulWidget {
   const RecipeScreen({super.key});
@@ -65,7 +66,12 @@ class _RecipeScreenState extends State<RecipeScreen> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (_) => const HomeScreen()),
+                      );
+                    },
                     child: Container(
                       height: 55,
                       decoration: BoxDecoration(
