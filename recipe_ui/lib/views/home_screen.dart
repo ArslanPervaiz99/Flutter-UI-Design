@@ -17,21 +17,119 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: recipeBackgroundColor,
       body: SafeArea(
-        child: Column(
-          children: [
-            SizedBox(height: 15),
-            headerParts(),
-            SizedBox(height: 30),
-            mySearchFeild(),
-            SizedBox(height: 40),
-            popularMenuHeading(),
-            const SizedBox(height: 20),
-            popularMenuItems(),
-            SizedBox(height: 20),
-            myRecipeItems(context),
-            SizedBox(height: 20),
-            categoryHeading(),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(height: 15),
+              headerParts(),
+              SizedBox(height: 30),
+              mySearchFeild(),
+              SizedBox(height: 40),
+              popularMenuHeading(),
+              const SizedBox(height: 20),
+              popularMenuItems(),
+              SizedBox(height: 20),
+              myRecipeItems(context),
+              SizedBox(height: 20),
+              categoryHeading(),
+              SizedBox(height: 10),
+              myCategoryItems(),
+              chefProfile(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Padding chefProfile() {
+    return Padding(
+      padding: EdgeInsets.all(40),
+      child: Row(
+        children: [
+          Container(
+            height: 40,
+            width: 40,
+            padding: EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.black45,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.15),
+                  blurRadius: 6,
+                  spreadRadius: 1,
+                  offset: Offset(0, 2),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.network(
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRciJbDaVXU7Jm_y2Br2QB8O4ELXm6vUlD3p1Yo-xx4A&s=10",
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+
+          SizedBox(width: 20),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Master Chef",
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                "Expert Chef",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.black.withValues(alpha: 0.5),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  SingleChildScrollView myCategoryItems() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: List.generate(
+          recipeCategory.length,
+          (index) => Padding(
+            padding: index == 0
+                ? EdgeInsets.only(left: 20, right: 20)
+                : EdgeInsets.only(right: 20),
+            child: Column(
+              children: [
+                CircleAvatar(
+                  radius: 33,
+                  backgroundColor: recipeCategory[index].color,
+                  child: Image.asset(
+                    recipeCategory[index].image,
+                    height: 40,
+                    width: 40,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  recipeCategory[index].name,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
