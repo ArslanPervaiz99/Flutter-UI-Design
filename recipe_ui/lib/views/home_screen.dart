@@ -12,6 +12,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
+  int selectedPage = 0;
+  List<IconData> icons = [
+    Iconsax.home1,
+    Icons.bar_chart_rounded,
+    Iconsax.heart,
+    Icons.person_outline_rounded,
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,6 +43,58 @@ class _HomeScreenState extends State<HomeScreen> {
               myCategoryItems(),
               chefProfile(),
             ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: myBottomNavBar(),
+    );
+  }
+
+  SafeArea myBottomNavBar() {
+    return SafeArea(
+      top: false,
+      child: Container(
+        height: 70,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [BoxShadow(color: Colors.black12, spreadRadius: 1)],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: List.generate(
+            icons.length,
+            (index) => GestureDetector(
+              onTap: () {
+                setState(() {
+                  selectedPage = index;
+                });
+              },
+              child: SizedBox(
+                height: 40,
+                width: 40,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(
+                      icons[index],
+                      color: index == selectedPage ? Colors.green : Colors.grey,
+                      size: 28,
+                    ),
+                    index == selectedPage
+                        ? Container(
+                            height: 3,
+                            width: 30,
+                            decoration: BoxDecoration(
+                              color: Colors.green,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          )
+                        : SizedBox(),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),
