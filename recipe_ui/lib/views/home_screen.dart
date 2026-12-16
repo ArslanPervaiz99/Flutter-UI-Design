@@ -27,8 +27,142 @@ class _HomeScreenState extends State<HomeScreen> {
             popularMenuHeading(),
             const SizedBox(height: 20),
             popularMenuItems(),
+            SizedBox(height: 20),
+            myRecipeItems(context),
+            SizedBox(height: 20),
+            categoryHeading(),
           ],
         ),
+      ),
+    );
+  }
+
+  Padding categoryHeading() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Categories",
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          ),
+          Text(
+            "See all",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.green,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  SingleChildScrollView myRecipeItems(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: List.generate(recipeItems.length, ((index) {
+          final recipe = recipeItems[index];
+          return Padding(
+            padding: index == 0
+                ? const EdgeInsets.only(left: 20, right: 10)
+                : const EdgeInsets.only(right: 10),
+            child: GestureDetector(
+              onTap: () {},
+              child: Container(
+                height: 260,
+                width: MediaQuery.of(context).size.width / 2.45,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  image: DecorationImage(
+                    image: AssetImage(recipe.image),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(5),
+                      margin: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: recipe.fav ? Colors.red : Colors.black45,
+                      ),
+                      child: const Icon(
+                        Iconsax.heart,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Colors.black45,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  recipe.name,
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    height: 0,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.star,
+                                color: Colors.amberAccent,
+                                size: 18,
+                              ),
+                              Text(
+                                "${recipe.rate}",
+                                style: TextStyle(
+                                  height: 0,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 3),
+                          Text(
+                            "1 Bowl (${recipe.weight}g)",
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                              height: 0,
+                            ),
+                          ),
+                          SizedBox(height: 3),
+                          Text(
+                            "${recipe.calorie} Kkal | 25% AKL",
+                            style: TextStyle(color: Colors.white70),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        })),
       ),
     );
   }
