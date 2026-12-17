@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:recipe_ui/constant_color.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:recipe_ui/views/item_detail_screen.dart';
 import 'package:recipe_ui/views/recipe_model.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -228,7 +229,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? const EdgeInsets.only(left: 20, right: 10)
                 : const EdgeInsets.only(right: 10),
             child: GestureDetector(
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ItemDetailScreen(recipeItems: recipe),
+                  ),
+                );
+              },
               child: Container(
                 height: 260,
                 width: MediaQuery.of(context).size.width / 2.45,
