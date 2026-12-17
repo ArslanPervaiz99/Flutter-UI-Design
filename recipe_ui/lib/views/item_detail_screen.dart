@@ -1,5 +1,7 @@
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:recipe_ui/views/recipe_model.dart';
 
 class ItemDetailScreen extends StatefulWidget {
@@ -132,6 +134,73 @@ class _ItemDetailsScreenState extends State<ItemDetailScreen> {
                           ),
                         ],
                       ),
+                      SizedBox(height: 30),
+                      Row(
+                        children: [
+                          Column(
+                            children: [
+                              Text(
+                                widget.recipeItems.name,
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                "1 Bowl (${widget.recipeItems.weight}g)",
+                                style: TextStyle(
+                                  color: Colors.black45,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Spacer(),
+                          Text(
+                            "See Details",
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 30),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          MyProgressIndicatorValue(
+                            name: "Carbs",
+                            amount: "${widget.recipeItems.carb} g",
+                            percentage: "(56%)",
+                            color: Colors.green,
+                            data: 0.4,
+                          ),
+                          MyProgressIndicatorValue(
+                            name: "Fats",
+                            amount: "${widget.recipeItems.fat} g",
+                            percentage: "(72%)",
+                            color: Colors.red,
+                            data: 0.6,
+                          ),
+                          MyProgressIndicatorValue(
+                            name: "Protien",
+                            amount: "${widget.recipeItems.protein} g",
+                            percentage: "(8%)",
+                            color: Colors.orange,
+                            data: 0.2,
+                          ),
+                          MyProgressIndicatorValue(
+                            name: "Calories",
+                            amount: "${widget.recipeItems.calorie} Kkal",
+                            percentage: "",
+                            color: Colors.blue,
+                            data: 0.7,
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -148,7 +217,84 @@ class _ItemDetailsScreenState extends State<ItemDetailScreen> {
                 ),
               ),
             ),
+            Positioned(
+              bottom: size.height * 0.48,
+              right: 30,
+              child: Container(
+                padding: EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(color: Colors.grey.shade200, spreadRadius: 5),
+                  ],
+                  color: widget.recipeItems.fav ? Colors.red : Colors.black45,
+                ),
+                child: Icon(Iconsax.heart, color: Colors.white),
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class MyProgressIndicatorValue extends StatelessWidget {
+  final String? name, amount;
+  final String percentage;
+  final Color color;
+  final double data;
+  const MyProgressIndicatorValue({
+    super.key,
+    required this.name,
+    required this.amount,
+    required this.percentage,
+    required this.color,
+    required this.data,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CircularPercentIndicator(
+      radius: 20,
+      circularStrokeCap: CircularStrokeCap.round,
+      percent: data,
+      lineWidth: 7,
+      reverse: true,
+      backgroundColor: color.withValues(alpha: 0.2),
+      animation: true,
+      animationDuration: 500,
+      restartAnimation: true,
+      progressColor: color,
+      header: Padding(
+        padding: const EdgeInsets.only(bottom: 5),
+        child: Text(
+          name!,
+          style: TextStyle(
+            color: Colors.black.withValues(alpha: 0.6),
+            fontSize: 12,
+          ),
+        ),
+      ),
+      footer: Padding(
+        padding: const EdgeInsets.only(top: 5),
+        child: RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: "$amount",
+                style: const TextStyle(color: Colors.black, fontSize: 12),
+              ),
+              TextSpan(
+                text: percentage,
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
