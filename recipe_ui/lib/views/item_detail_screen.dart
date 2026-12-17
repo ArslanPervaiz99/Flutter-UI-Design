@@ -1,3 +1,4 @@
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:recipe_ui/views/recipe_model.dart';
 
@@ -39,9 +40,132 @@ class _ItemDetailsScreenState extends State<ItemDetailScreen> {
                 ),
               ),
             ),
+            Positioned(
+              bottom: 0,
+              child: Container(
+                height: size.height * 0.5,
+                width: size.width,
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(60),
+                  ),
+                  color: Colors.white,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 50),
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 22,
+                            backgroundImage: NetworkImage(
+                              widget.recipeItems.woner,
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.recipeItems.wonerName,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    height: 0,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                SizedBox(height: 5),
+                                Text(
+                                  "12 Recipes Shared",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    height: 0,
+                                    color: Colors.black.withValues(alpha: 0.6),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    "${widget.recipeItems.rate}",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  SizedBox(width: 5),
+                                  RatingBar.builder(
+                                    itemSize: 15,
+                                    initialRating: widget.recipeItems.rate,
+                                    unratedColor: Colors.grey.shade400,
+                                    itemCount: 5,
+                                    itemBuilder: (context, index) {
+                                      return Icon(
+                                        Icons.star,
+                                        color: Colors.amberAccent,
+                                      );
+                                    },
+                                    onRatingUpdate: (value) {},
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                "${widget.recipeItems.reviews} Reviews",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black.withValues(alpha: 0.6),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: size.height * 0.5,
+              child: ClipPath(
+                clipper: MyClipper(),
+                child: Container(
+                  height: 70,
+                  width: 70,
+                  decoration: BoxDecoration(color: Colors.white),
+                ),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+class MyClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    var path = Path();
+    path.lineTo(0, size.height);
+    path.lineTo(size.width, size.height);
+    path.quadraticBezierTo(0, size.height, 0, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
