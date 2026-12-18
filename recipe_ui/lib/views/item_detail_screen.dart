@@ -44,8 +44,10 @@ class _ItemDetailsScreenState extends State<ItemDetailScreen> {
             ),
             Positioned(
               bottom: 0,
+              left: 0,
+              top: size.height * 0.5,
+              right: 0,
               child: Container(
-                height: size.height * 0.5,
                 width: size.width,
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.only(
@@ -53,155 +55,217 @@ class _ItemDetailsScreenState extends State<ItemDetailScreen> {
                   ),
                   color: Colors.white,
                 ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      SizedBox(height: 50),
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 22,
-                            backgroundImage: NetworkImage(
-                              widget.recipeItems.woner,
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).padding.bottom + 30,
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(height: 50),
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 22,
+                              backgroundImage: NetworkImage(
+                                widget.recipeItems.woner,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.recipeItems.wonerName,
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    height: 0,
-                                    color: Colors.black,
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    widget.recipeItems.wonerName,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      height: 0,
+                                      color: Colors.black,
+                                    ),
                                   ),
+                                  SizedBox(height: 5),
+                                  Text(
+                                    "12 Recipes Shared",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      height: 0,
+                                      color: Colors.black.withValues(
+                                        alpha: 0.6,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "${widget.recipeItems.rate}",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    SizedBox(width: 5),
+                                    RatingBar.builder(
+                                      itemSize: 15,
+                                      initialRating: widget.recipeItems.rate,
+                                      unratedColor: Colors.grey.shade400,
+                                      itemCount: 5,
+                                      itemBuilder: (context, index) {
+                                        return Icon(
+                                          Icons.star,
+                                          color: Colors.amberAccent,
+                                        );
+                                      },
+                                      onRatingUpdate: (value) {},
+                                    ),
+                                  ],
                                 ),
                                 SizedBox(height: 5),
                                 Text(
-                                  "12 Recipes Shared",
+                                  "${widget.recipeItems.reviews} Reviews",
                                   style: TextStyle(
                                     fontSize: 12,
-                                    height: 0,
                                     color: Colors.black.withValues(alpha: 0.6),
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
+                          ],
+                        ),
+                        SizedBox(height: 30),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${widget.recipeItems.rate}",
+                                    widget.recipeItems.name,
                                     style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 12,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.black,
                                     ),
                                   ),
-                                  SizedBox(width: 5),
-                                  RatingBar.builder(
-                                    itemSize: 15,
-                                    initialRating: widget.recipeItems.rate,
-                                    unratedColor: Colors.grey.shade400,
-                                    itemCount: 5,
-                                    itemBuilder: (context, index) {
-                                      return Icon(
-                                        Icons.star,
-                                        color: Colors.amberAccent,
-                                      );
-                                    },
-                                    onRatingUpdate: (value) {},
+                                  SizedBox(height: 2),
+                                  Text(
+                                    "1 Bowl (${widget.recipeItems.weight}g)",
+                                    style: TextStyle(
+                                      color: Colors.black45,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 5),
-                              Text(
-                                "${widget.recipeItems.reviews} Reviews",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.black.withValues(alpha: 0.6),
-                                ),
+                            ),
+                            Spacer(),
+                            Text(
+                              "See Details",
+                              style: TextStyle(
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold,
                               ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 30),
-                      Row(
-                        children: [
-                          Column(
-                            children: [
-                              Text(
-                                widget.recipeItems.name,
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              SizedBox(height: 2),
-                              Text(
-                                "1 Bowl (${widget.recipeItems.weight}g)",
-                                style: TextStyle(
-                                  color: Colors.black45,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Spacer(),
-                          Text(
-                            "See Details",
-                            style: TextStyle(
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 30),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            MyProgressIndicatorValue(
+                              name: "Carbs",
+                              amount: "${widget.recipeItems.carb} g",
+                              percentage: "(56%)",
                               color: Colors.green,
-                              fontWeight: FontWeight.bold,
+                              data: 0.4,
+                            ),
+                            MyProgressIndicatorValue(
+                              name: "Fats",
+                              amount: "${widget.recipeItems.fat} g",
+                              percentage: "(72%)",
+                              color: Colors.red,
+                              data: 0.6,
+                            ),
+                            MyProgressIndicatorValue(
+                              name: "Protien",
+                              amount: "${widget.recipeItems.protein} g",
+                              percentage: "(8%)",
+                              color: Colors.orange,
+                              data: 0.2,
+                            ),
+                            MyProgressIndicatorValue(
+                              name: "Calories",
+                              amount: "${widget.recipeItems.calorie} Kkal",
+                              percentage: "",
+                              color: Colors.blue,
+                              data: 0.7,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "Ingredients",
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              "See all",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.green,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 25),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: List.generate(
+                            ingredients.length,
+                            (index) => Column(
+                              children: [
+                                CircleAvatar(
+                                  radius: 30,
+                                  backgroundColor: ingredients[index].color,
+                                  child: Image.asset(
+                                    ingredients[index].image,
+                                    height: 40,
+                                    width: 40,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  ingredients[index].name,
+                                  style: TextStyle(
+                                    color: Colors.black38,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 30),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          MyProgressIndicatorValue(
-                            name: "Carbs",
-                            amount: "${widget.recipeItems.carb} g",
-                            percentage: "(56%)",
-                            color: Colors.green,
-                            data: 0.4,
-                          ),
-                          MyProgressIndicatorValue(
-                            name: "Fats",
-                            amount: "${widget.recipeItems.fat} g",
-                            percentage: "(72%)",
-                            color: Colors.red,
-                            data: 0.6,
-                          ),
-                          MyProgressIndicatorValue(
-                            name: "Protien",
-                            amount: "${widget.recipeItems.protein} g",
-                            percentage: "(8%)",
-                            color: Colors.orange,
-                            data: 0.2,
-                          ),
-                          MyProgressIndicatorValue(
-                            name: "Calories",
-                            amount: "${widget.recipeItems.calorie} Kkal",
-                            percentage: "",
-                            color: Colors.blue,
-                            data: 0.7,
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
