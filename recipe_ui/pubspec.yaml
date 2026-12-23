@@ -38,6 +38,8 @@ dependencies:
   iconsax: ^0.0.8
   flutter_rating_bar: ^5.0.0
   percent_indicator: ^4.2.5
+  provider: ^6.1.6
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:
