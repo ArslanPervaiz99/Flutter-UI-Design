@@ -107,7 +107,7 @@ class _RecipeScreenState extends State<RecipeScreen> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => const HomeScreenApi(),
+                                builder: (_) => const HomeScreen(), //with api put here screen name
                               ),
                             );
                           },
