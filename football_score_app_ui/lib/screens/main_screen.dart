@@ -52,7 +52,7 @@ class _AppMainScreenState extends State<AppMainScreen> {
               (index) => MyBottomNavBarItems(
                 title: titles[index],
                 isActive: currentTab == index,
-                onTap: () => setState(() {
+                onTab: () => setState(() {
                   currentTab = index;
                 }),
                 icon: icons[index],
@@ -71,19 +71,19 @@ class MyBottomNavBarItems extends StatelessWidget {
     super.key,
     required this.title,
     required this.isActive,
-    required this.onTap,
+    required this.onTab,
     required this.icon,
   });
 
   final String title;
   final bool isActive;
-  final Function() onTap;
+  final Function() onTab;
   final IconData icon;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTab,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(10),
